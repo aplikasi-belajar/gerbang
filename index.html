@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b7a2e">
+<title>GERBANG - MI Safinatul Huda</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LAYAR MASUK ============ -->
+<main id="login" class="screen login">
+  <img src="assets/logo.png" alt="Logo MI Safinatul Huda" class="login-logo" width="96" height="88">
+  <h1 class="merek">GERBANG</h1>
+  <p class="tagline">Gerakan Tertib Berangkat &amp; Datang</p>
+  <p class="muted small">MI Safinatul Huda Sowan Kidul</p>
+  <form id="formLogin" class="card" autocomplete="off">
+    <label for="pin">PIN Petugas Piket</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan PIN" required>
+    <label class="check"><input id="ingat" type="checkbox" checked> Ingat di HP ini</label>
+    <button id="btnMasuk" class="btn primary" type="submit">Masuk</button>
+    <p id="loginError" class="error" role="alert"></p>
+  </form>
+  <p id="demoNote" class="demo hidden">MODE DEMO: data contoh, tersimpan di HP ini saja. PIN: 1234</p>
+</main>
+
+<!-- ============ LAYAR UTAMA ============ -->
+<div id="app" class="hidden">
+  <header class="top">
+    <img id="logoTop" src="assets/logo.png" alt="" width="40" height="37">
+    <div class="top-text">
+      <strong class="merek" id="merek">GERBANG</strong>
+      <span class="slogan"><span id="slogan1">Gerakan Tertib</span><span id="slogan2">Berangkat &amp; Datang</span></span>
+    </div>
+    <button id="btnKeluar" class="btn ghost small-btn" type="button">Keluar</button>
+  </header>
+
+  <div class="wrap" id="wrapUtama">
+    <div id="bannerDemo" class="banner demo hidden">MODE DEMO: data contoh, hanya di HP ini</div>
+    <div id="bannerLibur" class="banner libur hidden" role="status"></div>
+    <div class="chips">
+      <span class="chip" id="chipHari"></span>
+      <span class="chip" id="chipSemester"></span>
+      <span class="chip" id="chipPetugas"></span>
+    </div>
+
+    <button id="btnPeringkat" class="btn secondary" type="button">5 Terbanyak Terlambat per Kelas &nbsp;&rsaquo;</button>
+
+    <section class="card">
+      <h2>1. Pilih siswa</h2>
+      <div class="row2">
+        <div>
+          <label for="selKelas">Kelas</label>
+          <select id="selKelas"></select>
+        </div>
+        <div>
+          <label for="selAbsen">No. Absen</label>
+          <select id="selAbsen" disabled></select>
+        </div>
+      </div>
+    </section>
+
+    <div id="areaSiswa" class="hidden">
+      <section class="card siswa">
+        <div class="siswa-nama" id="siswaNama"></div>
+        <div class="small muted" id="siswaInfo"></div>
+        <div class="total"><span id="totalSemester">0</span><span class="small"> kali terlambat pada semester ini</span></div>
+      </section>
+
+      <section class="card" id="cardCatat">
+        <h2>2. Catat keterlambatan hari ini</h2>
+        <label for="selAlasan">Alasan terlambat</label>
+        <select id="selAlasan"></select>
+        <input id="alasanLain" class="hidden" type="text" maxlength="150" placeholder="Ketik alasan keterlambatan">
+        <label for="selPetugas">Petugas piket</label>
+        <select id="selPetugas"></select>
+        <p class="small muted">Tanggal dan jam tersimpan otomatis.</p>
+        <button id="btnSimpan" class="btn primary big" type="button">Simpan</button>
+      </section>
+
+      <section class="card">
+        <div class="head-line">
+          <h2>Histori keterlambatan</h2>
+          <select id="selSemester" aria-label="Semester" class="compact"></select>
+        </div>
+        <div class="tablewrap">
+          <table id="tabelHistori">
+            <thead><tr><th class="c-no">No</th><th>Tanggal</th><th>Alasan</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="kosong" class="empty hidden">Belum ada catatan keterlambatan pada semester ini.</p>
+      </section>
+
+      <section class="card">
+        <h2>Unduh surat orang tua (PDF)</h2>
+        <label for="selBulan">Bulan rekap</label>
+        <select id="selBulan"></select>
+        <p id="infoBulan" class="small muted"></p>
+        <button id="btnPdf" class="btn secondary big" type="button">Download PDF</button>
+      </section>
+    </div>
+    <p class="foot small muted">Data tersimpan di Google Sheets madrasah.</p>
+  </div>
+
+  <div class="wrap hidden" id="wrapPeringkat">
+    <button id="btnKembali" class="back" type="button">&lsaquo; Kembali</button>
+    <h2 class="judul-layar">5 Terbanyak Terlambat per Kelas</h2>
+    <section class="card">
+      <div class="row2b">
+        <div><label for="pSemester">Semester</label><select id="pSemester"></select></div>
+        <div><label for="pBulan">Bulan</label><select id="pBulan"></select></div>
+      </div>
+      <p class="small muted info-p">Total besar = jumlah pada bulan yang dipilih (dasar peringkat). Angka kecil "smt" = total satu semester, hanya pelengkap. Tombol PDF membuat surat bulan itu.</p>
+      <div class="aksi-kecil"><button id="btnBukaSemua" class="link" type="button">Buka semua</button><button id="btnTutupSemua" class="link" type="button">Tutup semua</button></div>
+    </section>
+    <div id="daftarPeringkat"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf.plugin.autotable.min.js"></script>
+<script src="config.js"></script>
+<script src="pdf.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
