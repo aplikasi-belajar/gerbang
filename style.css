@@ -160,3 +160,7 @@ table.rank .smt{font-weight:500;font-size:.68rem;color:var(--redup);margin-top:1
 .info .piket small{display:block;font-weight:500;color:var(--redup);font-size:.7rem}
 @media (max-width:359px){.info .atas{font-size:.78rem}}
 @media (prefers-color-scheme: dark){.info .atas,.info .piket{color:#b9e6c3}.info .piket{border-color:#2b3f2f}}
+
+.petugas-baris{margin:12px 0 4px;color:var(--redup)}
+.petugas-baris strong{color:var(--teks)}
+.link-kecil{background:none;border:0;color:var(--hijau);font:inherit;font-weight:700;text-decoration:underline;padding:6px 4px;cursor:pointer}

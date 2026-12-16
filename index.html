@@ -71,8 +71,8 @@
         <label for="selAlasan">Alasan terlambat</label>
         <select id="selAlasan"></select>
         <input id="alasanLain" class="hidden" type="text" maxlength="150" placeholder="Ketik alasan keterlambatan">
-        <label for="selPetugas">Petugas piket</label>
-        <select id="selPetugas"></select>
+        <p class="petugas-baris small">Petugas: <strong id="teksPetugas"></strong> &middot; <button id="btnGantiPetugas" class="link-kecil" type="button">ganti</button></p>
+        <select id="selPetugas" class="hidden" aria-label="Petugas piket"></select>
         <p class="small muted">Tanggal dan jam tersimpan otomatis.</p>
         <button id="btnSimpan" class="btn primary big" type="button">Simpan</button>
       </section>

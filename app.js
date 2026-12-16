@@ -95,6 +95,8 @@
     isi($('selAlasan'), alasanUrut.map(function (a) { return { v: a, t: a }; }).concat([{ v: '__lain', t: 'Lainnya (ketik sendiri)' }]), '- pilih alasan -');
     isi($('selPetugas'), d.daftarPetugas.map(function (p) { return { v: p, t: p }; }));
     $('selPetugas').value = d.petugasHariIni || (d.daftarPetugas[0] || '');
+    $('selPetugas').classList.add('hidden'); $('btnGantiPetugas').classList.remove('hidden'); perbaruiTeksPetugas();
+    if (!d.petugasHariIni) tampilkanPilihPetugas();
     $('areaSiswa').classList.add('hidden');
     S.kelas = ''; S.no = 0;
   }
@@ -227,6 +229,11 @@
   }
   window.addEventListener('resize', sejajarkanLogo);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sejajarkanLogo);
+
+  function perbaruiTeksPetugas() { $('teksPetugas').textContent = $('selPetugas').value || 'belum diatur'; }
+  function tampilkanPilihPetugas() { $('selPetugas').classList.remove('hidden'); $('btnGantiPetugas').classList.add('hidden'); }
+  $('btnGantiPetugas').addEventListener('click', tampilkanPilihPetugas);
+  $('selPetugas').addEventListener('change', perbaruiTeksPetugas);
 
   /* ---------- layar peringkat: 5 terbanyak per kelas ---------- */
   var P = { semKey: '', data: null };
