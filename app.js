@@ -80,17 +80,17 @@
   function siapkanApp() {
     var d = S.init, n = d.now;
     var o = pecah(n.tanggal);
-    $('chipHari').textContent = n.hari + ', ' + o.d + ' ' + BULAN[o.m - 1] + ' ' + o.y;
-    $('chipSemester').textContent = 'Semester ' + n.semester + ' ' + n.tahunAjaran;
-    $('chipPetugas').textContent = 'Piket: ' + (d.petugasHariIni || 'belum diatur');
+    $('chipHari').textContent = n.hari + ', ' + ('0' + o.d).slice(-2) + '/' + ('0' + o.m).slice(-2) + '/' + o.y;
+    $('chipSemester').textContent = n.semester + ' ' + n.tahunAjaran;
+    $('chipPetugas').textContent = (d.petugasHariIni || 'belum diatur');
     $('bannerDemo').classList.toggle('hidden', !DEMO);
     var bl = $('bannerLibur');
     bl.classList.toggle('hidden', !d.libur.libur); bl.textContent = d.libur.alasan + '. Pencatatan dinonaktifkan.';
     $('btnSimpan').dataset.nonaktif = d.libur.libur ? '1' : '0'; $('btnSimpan').disabled = d.libur.libur;
 
     var kelasList = Object.keys(d.kelas).sort(function (a, b) { return parseInt(a) - parseInt(b) || (a < b ? -1 : 1); });
-    isi($('selKelas'), kelasList.map(function (k) { return { v: k, t: 'Kelas ' + k }; }), '- pilih kelas -');
-    isi($('selAbsen'), [], '- pilih kelas dulu -'); $('selAbsen').disabled = true;
+    isi($('selKelas'), kelasList.map(function (k) { return { v: k, t: 'Kelas ' + k }; }), '- pilih -');
+    isi($('selAbsen'), [], '- pilih kelas -'); $('selAbsen').disabled = true;
     var alasanUrut = CFG.ALASAN.slice().sort(function (a, b) { return a.localeCompare(b, 'id'); });
     isi($('selAlasan'), alasanUrut.map(function (a) { return { v: a, t: a }; }).concat([{ v: '__lain', t: 'Lainnya (ketik sendiri)' }]), '- pilih alasan -');
     isi($('selPetugas'), d.daftarPetugas.map(function (p) { return { v: p, t: p }; }));
@@ -101,7 +101,7 @@
 
   function pilihKelas() {
     var k = $('selKelas').value; S.kelas = k; S.no = 0; $('areaSiswa').classList.add('hidden');
-    if (!k) { isi($('selAbsen'), [], '- pilih kelas dulu -'); $('selAbsen').disabled = true; return; }
+    if (!k) { isi($('selAbsen'), [], '- pilih kelas -'); $('selAbsen').disabled = true; return; }
     isi($('selAbsen'), S.init.kelas[k].map(function (s) { return { v: String(s.no), t: s.no + ' - ' + s.nama }; }), '- pilih nomor absen -');
     $('selAbsen').disabled = false; $('selAbsen').focus();
   }

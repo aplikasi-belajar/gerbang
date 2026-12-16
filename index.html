@@ -40,15 +40,12 @@
   <div class="wrap" id="wrapUtama">
     <div id="bannerDemo" class="banner demo hidden">MODE DEMO: data contoh, hanya di HP ini</div>
     <div id="bannerLibur" class="banner libur hidden" role="status"></div>
-    <div class="chips">
-      <span class="chip" id="chipHari"></span>
-      <span class="chip" id="chipSemester"></span>
-      <span class="chip" id="chipPetugas"></span>
+    <div class="info">
+      <div class="atas"><span id="chipHari"></span><span class="sep"> | </span><span id="chipSemester"></span></div>
+      <div class="piket"><small>Guru piket hari ini</small><span id="chipPetugas"></span></div>
     </div>
 
-    <button id="btnPeringkat" class="btn secondary" type="button">5 Terbanyak Terlambat per Kelas &nbsp;&rsaquo;</button>
-
-    <section class="card">
+    <section class="card utama">
       <h2>1. Pilih siswa</h2>
       <div class="row2">
         <div>
@@ -102,6 +99,7 @@
         <button id="btnPdf" class="btn secondary big" type="button">Download PDF</button>
       </section>
     </div>
+    <div class="rekap-admin"><button id="btnPeringkat" class="link-admin" type="button">Rekap untuk kepala madrasah: 5 terbanyak terlambat per kelas &rsaquo;</button></div>
     <p class="foot small muted">Data tersimpan di Google Sheets madrasah.</p>
   </div>
 
