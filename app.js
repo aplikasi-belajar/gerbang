@@ -98,11 +98,16 @@
     $('selPetugas').classList.add('hidden'); $('btnGantiPetugas').classList.remove('hidden'); perbaruiTeksPetugas();
     if (!d.petugasHariIni) tampilkanPilihPetugas();
     $('areaSiswa').classList.add('hidden');
-    S.kelas = ''; S.no = 0;
+    S.kelas = ''; S.no = 0; fokusKartu(false);
+  }
+
+  function fokusKartu(kePencatatan) {
+    $('cardPilih').classList.toggle('utama', !kePencatatan);
+    $('cardCatat').classList.toggle('utama', !!kePencatatan);
   }
 
   function pilihKelas() {
-    var k = $('selKelas').value; S.kelas = k; S.no = 0; $('areaSiswa').classList.add('hidden');
+    var k = $('selKelas').value; S.kelas = k; S.no = 0; $('areaSiswa').classList.add('hidden'); fokusKartu(false);
     if (!k) { isi($('selAbsen'), [], '- pilih kelas -'); $('selAbsen').disabled = true; return; }
     isi($('selAbsen'), S.init.kelas[k].map(function (s) { return { v: String(s.no), t: s.no + ' - ' + s.nama }; }), '- pilih nomor absen -');
     $('selAbsen').disabled = false; $('selAbsen').focus();
@@ -110,15 +115,16 @@
 
   function pilihAbsen() {
     var no = Number($('selAbsen').value); S.no = no;
-    if (!no) { $('areaSiswa').classList.add('hidden'); return; }
+    if (!no) { $('areaSiswa').classList.add('hidden'); fokusKartu(false); return; }
     S.siswa = S.init.kelas[S.kelas].filter(function (s) { return s.no === no; })[0];
-    $('areaSiswa').classList.remove('hidden');
+    $('areaSiswa').classList.remove('hidden'); fokusKartu(true);
     $('siswaNama').textContent = S.siswa.nama;
     $('siswaInfo').textContent = 'Kelas ' + S.kelas + ' - No. absen ' + S.siswa.no;
     $('selAlasan').value = ''; $('alasanLain').value = ''; $('alasanLain').classList.add('hidden');
     S.histori = []; renderHistori(); sibuk(true);
     api('histori', { idSiswa: S.siswa.id }).then(function (h) {
       if (S.no !== no) return; S.histori = h; S.semKey = ''; renderHistori();
+      $('cardCatat').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }).catch(tanganiGalat).then(function () { sibuk(false); });
   }
 

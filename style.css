@@ -164,3 +164,6 @@ table.rank .smt{font-weight:500;font-size:.68rem;color:var(--redup);margin-top:1
 .petugas-baris{margin:12px 0 4px;color:var(--redup)}
 .petugas-baris strong{color:var(--teks)}
 .link-kecil{background:none;border:0;color:var(--hijau);font:inherit;font-weight:700;text-decoration:underline;padding:6px 4px;cursor:pointer}
+
+.card{transition:border-color .25s,box-shadow .25s}
+#cardCatat{scroll-margin-top:12px}
