@@ -9,7 +9,7 @@ window.APP_CONFIG = {
     "Antre kamar mandi",
     "Bangun kesiangan",
     "Kendala kendaraan",
-    "Mencari atribut ((hasduk/ ring hasduk/ ikat pinggang/ kaos kaki/ peci/ kerudung)",
+    "Mencari atribut (hasduk/ ring hasduk/ ikat pinggang/ kaos kaki/ peci/ kerudung)",
     "Mencari buku pelajaran",
     "Menjaga adik",
     "Menunggu diantar",
