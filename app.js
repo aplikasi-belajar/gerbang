@@ -101,6 +101,21 @@
     S.kelas = ''; S.no = 0; fokusKartu(false);
   }
 
+  // Gulir sampai kartu siswa tampil utuh di bagian atas. Diulang beberapa kali karena di HP
+  // tata letak bisa bergeser (dropdown menutup, bilah alamat browser berubah, riwayat dimuat).
+  function gulirKeKartuSiswa(langsung) {
+    function ke(perilaku) {
+      var el = $('cardSiswa'); if (!el || $('areaSiswa').classList.contains('hidden')) return;
+      var hd = document.querySelector('.top'), off = (hd ? hd.getBoundingClientRect().height : 0) + 10;
+      var y = el.getBoundingClientRect().top + window.pageYOffset - off;
+      if (Math.abs(el.getBoundingClientRect().top - off) > 2) window.scrollTo({ top: Math.max(0, y), behavior: perilaku });
+    }
+    if (langsung) { ke('auto'); return; }
+    window.requestAnimationFrame(function () { ke('smooth'); });
+    setTimeout(function () { ke('auto'); }, 450);
+    setTimeout(function () { ke('auto'); }, 900);
+  }
+
   function fokusKartu(kePencatatan) {
     $('cardPilih').classList.toggle('utama', !kePencatatan);
     $('cardCatat').classList.toggle('utama', !!kePencatatan);
@@ -120,11 +135,12 @@
     $('areaSiswa').classList.remove('hidden'); fokusKartu(true);
     $('siswaNama').textContent = S.siswa.nama;
     $('siswaInfo').textContent = 'Kelas ' + S.kelas + ' - No. absen ' + S.siswa.no;
+    gulirKeKartuSiswa();
     $('selAlasan').value = ''; $('alasanLain').value = ''; $('alasanLain').classList.add('hidden');
     S.histori = []; renderHistori(); sibuk(true);
     api('histori', { idSiswa: S.siswa.id }).then(function (h) {
       if (S.no !== no) return; S.histori = h; S.semKey = ''; renderHistori();
-      $('cardCatat').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      gulirKeKartuSiswa(true);
     }).catch(tanganiGalat).then(function () { sibuk(false); });
   }
 
